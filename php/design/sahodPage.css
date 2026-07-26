@@ -1,0 +1,409 @@
+/* ----------------------------------------------
+   GLOBAL RESET & BASE
+   ---------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 20px;
+    margin: 0;
+}
+
+/* ----------------------------------------------
+   MAIN CONTAINER
+   ---------------------------------------------- */
+.payroll-container {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    padding: 30px 35px;
+    max-width: 1100px;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+/* Header row: title left, button right */
+.payroll-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #eef2f7;
+    padding-bottom: 15px;
+}
+
+.payroll-header h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #141B41;
+    margin-bottom: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* ----------------------------------------------
+   TWO‑COLUMN LAYOUT
+   ---------------------------------------------- */
+.payroll-columns {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+/* both columns are cards */
+.column-attendance,
+.column-payroll {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eaedf2;
+}
+
+.column-attendance h2,
+.column-payroll h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #141B41;
+    margin-bottom: 15px;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* ----------------------------------------------
+   HEADER ACTIONS (month picker)
+   ---------------------------------------------- */
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.header-actions input[type="month"] {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #fff;
+    transition: border-color 0.2s;
+}
+
+.header-actions input[type="month"]:focus {
+    border-color: #306BAC;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(48, 107, 172, 0.2);
+}
+
+/* ----------------------------------------------
+   STATS (Days Present / Late)
+   ---------------------------------------------- */
+.payroll-container p {
+    font-size: 1rem;
+    color: #141B41;
+    margin: 10px 0 18px 0;
+    background: #f8fafc;
+    padding: 8px 14px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.payroll-container p strong {
+    color: #306BAC;
+}
+
+/* ----------------------------------------------
+   TABLES (generic)
+   ---------------------------------------------- */
+.employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.employee-table thead th {
+    background-color: #306BAC;
+    color: #fff;
+    padding: 10px 12px;
+    text-align: center;
+    font-weight: 600;
+    border: none;
+    white-space: nowrap;
+}
+
+.employee-table tbody td {
+    padding: 10px 12px;
+    text-align: center;
+    border-bottom: 1px solid #eaedf2;
+    background-color: #fff;
+    vertical-align: middle;
+}
+
+.employee-table tbody tr:hover td {
+    background-color: #f8fafc;
+}
+
+.employee-table tbody tr:nth-child(even) td {
+    background-color: #fcfcfd;
+}
+
+.employee-table tbody tr:nth-child(even):hover td {
+    background-color: #f8fafc;
+}
+
+/* ----------------------------------------------
+   EMPLOYEE DETAILS TABLE (rounded corners + white text)
+   ---------------------------------------------- */
+.column-payroll .employee-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #eaedf2;
+    margin-bottom: 25px;
+}
+
+.column-payroll .employee-table th {
+    background-color: #306BAC;
+    color: #ffffff;
+    width: 40%;
+    text-align: left;
+    padding-left: 15px;
+    border: none;
+}
+
+.column-payroll .employee-table td {
+    text-align: left;
+    padding-left: 15px;
+    font-weight: 500;
+    border: none;
+}
+
+.column-payroll .employee-table tbody td {
+    border-bottom: none;
+}
+
+.column-payroll .employee-table th,
+.column-payroll .employee-table td {
+    padding: 12px 15px;
+}
+
+/* ----------------------------------------------
+   ATTENDANCE TABLE (keeps its own style)
+   ---------------------------------------------- */
+.column-attendance .employee-table {
+    border-collapse: collapse;
+    border-radius: 0;
+    border: none;
+}
+
+.column-attendance .employee-table thead th {
+    background-color: #306BAC;
+}
+
+.column-attendance .employee-table tbody td {
+    border-bottom: 1px solid #eaedf2;
+}
+
+/* ----------------------------------------------
+   BADGES (Late / On Time)
+   ---------------------------------------------- */
+.badge-late {
+    display: inline-block;
+    background: #f8d7da;
+    color: #721c24;
+    padding: 2px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-ontime {
+    display: inline-block;
+    background: #d4edda;
+    color: #155724;
+    padding: 2px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* ----------------------------------------------
+   FORMS (Payroll Computation)
+   ---------------------------------------------- */
+.form-section {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.form-section label {
+    display: block;
+    font-weight: 600;
+    color: #141B41;
+    margin: 15px 0 5px 0;
+}
+
+.form-section input[type="text"],
+.form-section select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+    background: #fff;
+}
+
+.form-section input[type="text"]:focus,
+.form-section select:focus {
+    border-color: #306BAC;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(48, 107, 172, 0.2);
+}
+
+/* ----------------------------------------------
+   BUTTONS
+   ---------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #fff;
+    text-decoration: none;
+    background-color: #6c757d;
+}
+
+.btn-primary {
+    background-color: #306BAC;
+}
+.btn-primary:hover {
+    background-color: #265a8c;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #306BAC;
+}
+.btn-secondary:hover {
+    background-color: #0e132e;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: #28a745;
+}
+.btn-success:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background-color: #dc3545;
+}
+.btn-danger:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+/* ----------------------------------------------
+   RESPONSIVE
+   ---------------------------------------------- */
+@media (max-width: 768px) {
+    .payroll-container {
+        padding: 20px 15px;
+    }
+
+    .payroll-columns {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .column-attendance,
+    .column-payroll {
+        padding: 15px 12px;
+    }
+
+    .payroll-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .payroll-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .payroll-header .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .header-actions input[type="month"] {
+        width: 100%;
+    }
+
+    .header-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .employee-table {
+        font-size: 0.85rem;
+    }
+
+    .employee-table thead th,
+    .employee-table tbody td {
+        padding: 8px 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .payroll-container {
+        padding: 15px 10px;
+    }
+}
+
+.salary-preview {
+    background: #D6D2D2;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.salary-preview h3 {
+    margin-top: 0;
+}
+
+.preview-note {
+    font-size: 0.85rem;
+    color: #7D573B;
+    font-style: italic;
+}

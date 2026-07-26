@@ -1,0 +1,38 @@
+.receipt-box {
+            max-width: 500px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .receipt-box h2 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .receipt-sub {
+            text-align: center;
+            color: #7D573B;
+            margin-bottom: 20px;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #D6D2D2;
+        }
+        .receipt-row.total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-top: 2px solid #141B41;
+            border-bottom: none;
+            margin-top: 10px;
+            padding-top: 12px;
+        }
+        .receipt-actions {
+            text-align: center;
+            margin-top: 25px;
+        }
+        @media print {
+            .receipt-actions { display: none; }
+        }
